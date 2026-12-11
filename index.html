@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROBOT WORLD — Robototexnika va Kelajak Texnologiyalari</title>
+  
+  <!-- Google Fonts: Inter & Orbitron for Futuristic Tech Feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            tech: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            cyber: {
+              dark: '#050914',
+              card: '#0c1326',
+              border: '#1e293b',
+              cyan: '#06b6d4',
+              blue: '#3b82f6',
+              purple: '#8b5cf6'
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Futuristic Grid Background */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+
+    .tech-grid-dark {
+      background-image: 
+        linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .tech-grid-light {
+      background-image: 
+        linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .glass-nav {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .card-glow:hover {
+      box-shadow: 0 12px 32px -8px rgba(6, 182, 212, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-cyber-dark dark:text-slate-100 transition-colors duration-300 font-sans antialiased selection:bg-cyan-500 selection:text-white">
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 dark:bg-cyan-950 border border-cyan-500/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <i class="fa-solid fa-circle-check text-cyan-400 text-lg"></i>
+      <span id="toast-msg" class="text-sm font-medium">Xabar yuborildi!</span>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 glass-nav bg-white/85 dark:bg-cyber-dark/85 border-b border-slate-200 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/30 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-robot text-xl"></i>
+          </div>
+          <div>
+            <span class="font-tech font-bold text-lg sm:text-xl tracking-wider bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+              ROBOT WORLD
+            </span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 font-semibold" data-i18n="nav_subtitle">
+              Kelajak Texnologiyalari
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+          <a href="#catalog" class="text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_catalog">Robotlar Katalogi</a>
+          <a href="#technologies" class="text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_tech">Ilg'or Texnologiyalar</a>
+          <a href="#comparison" class="text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_compare">Taqqoslash</a>
+          <a href="#timeline" class="text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_timeline">Tarix & Evolyutsiya</a>
+        </nav>
+
+        <!-- Controls: Language Switcher (UZ / RU / EN) & Day/Night Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          
+          <!-- 3-Language Switcher -->
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+            <button onclick="setLanguage('uz')" id="btn-lang-uz" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-cyan-500 text-white shadow-sm">
+              O'ZB
+            </button>
+            <button onclick="setLanguage('ru')" id="btn-lang-ru" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-cyan-500">
+              РУС
+            </button>
+            <button onclick="setLanguage('en')" id="btn-lang-en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-cyan-500">
+              ENG
+            </button>
+          </div>
+
+          <!-- Day / Night Mode Toggle -->
+          <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Day/Night Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:border-cyan-500 transition-all flex items-center gap-2">
+            <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+            <span id="theme-label" class="hidden md:inline text-xs font-semibold text-slate-700 dark:text-slate-200" data-i18n="theme_day">Kun</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-cyber-card px-4 py-4 space-y-3">
+      <a href="#catalog" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200" data-i18n="nav_catalog">Robotlar Katalogi</a>
+      <a href="#technologies" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200" data-i18n="nav_tech">Ilg'or Texnologiyalar</a>
+      <a href="#comparison" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200" data-i18n="nav_compare">Taqqoslash</a>
+      <a href="#timeline" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200" data-i18n="nav_timeline">Tarix & Evolyutsiya</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden tech-grid-light dark:tech-grid-dark border-b border-slate-200 dark:border-slate-800/80">
+    <!-- Ambient Glow Orbs -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyan-500/15 dark:bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -right-24 w-96 h-96 bg-blue-600/15 dark:bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
+            <span data-i18n="hero_badge">2026 GLOBAL ROBOTOTEXNIKA VA AI ENSIKLOPEDIYASI</span>
+          </div>
+
+          <h1 class="font-tech text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+            <span class="block text-slate-900 dark:text-white" data-i18n="hero_title_1">KELAJAK DUNYOSI:</span>
+            <span class="bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 bg-clip-text text-transparent" data-i18n="hero_title_2">
+              ROBOTLAR VA SUN'IY INTELLEKT
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_desc">
+            Gumanoid robotlar, sanoat avtomatlashtirish tizimlari, kvant kompyuterlari, kosmik apparatlar va tibbiy bionika haqidagi eng to‘liq, ishonchli va zamonaviy ma'lumotlar platformasi.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#catalog" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold shadow-lg shadow-cyan-500/25 transition-all flex items-center gap-2.5">
+              <i class="fa-solid fa-microchip"></i>
+              <span data-i18n="hero_cta_primary">Robotlarni Ko'rish</span>
+            </a>
+            <a href="#technologies" class="px-7 py-3.5 rounded-2xl bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-white font-semibold border border-slate-200 dark:border-slate-700 transition-all flex items-center gap-2.5">
+              <i class="fa-solid fa-atom text-cyan-500"></i>
+              <span data-i18n="hero_cta_secondary">Yangi Texnologiyalar</span>
+            </a>
+          </div>
+
+          <!-- Key Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800/80">
+            <div>
+              <div class="font-tech text-2xl sm:text-3xl font-bold text-cyan-600 dark:text-cyan-400">12+</div>
+              <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="stat_models">Eng ilg'or modellar</div>
+            </div>
+            <div>
+              <div class="font-tech text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">5</div>
+              <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="stat_sectors">Asosiy yo'nalishlar</div>
+            </div>
+            <div>
+              <div class="font-tech text-2xl sm:text-3xl font-bold text-purple-600 dark:text-purple-400">100%</div>
+              <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="stat_langs">UZ / RU / EN Ma'lumot</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-cyan-500/30 shadow-2xl bg-slate-900 animate-float">
+            <img 
+              src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=85" 
+              alt="Futuristic Humanoid Robot" 
+              onerror="this.onerror=null;this.src='https://placehold.co/900x650/0c1326/06b6d4?text=ROBOT+WORLD+AI';"
+              class="w-full h-72 sm:h-96 object-cover opacity-90"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+            <div class="absolute bottom-0 inset-x-0 p-6 text-white">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-tech">
+                  AI CORE v4.8
+                </span>
+                <span class="text-xs text-emerald-400 flex items-center gap-1.5 font-medium">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span data-i18n="hero_status">Tizim Faol</span>
+                </span>
+              </div>
+              <h3 class="font-tech text-lg sm:text-xl font-bold" data-i18n="hero_card_title">Avtonom Neyro-Robototexnika</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="hero_card_sub">
+                Inson aqli va mexanik aniqlikning mukammal uyg'unligi
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Robot & Technology Catalog Section -->
+  <section id="catalog" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+      <span class="text-xs font-tech uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-bold" data-i18n="cat_kicker">
+        INTERAKTIV BAZA
+      </span>
+      <h2 class="font-tech text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white" data-i18n="cat_title">
+        Robotlar va Texnologiyalar Katalogi
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="cat_subtitle">
+        Yo'nalishni tanlang yoki qidiruv orqali har bir robotning texnik xususiyatlari, yaratilish tarixi va qo'llanilish sohalari bilan tanishing.
+      </p>
+    </div>
+
+    <!-- Search & Category Filter Bar -->
+    <div class="bg-white dark:bg-cyber-card p-4 sm:p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg mb-10 space-y-4">
+      <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+        
+        <!-- Category Buttons -->
+        <div id="category-filters" class="flex flex-wrap items-center justify-center md:justify-start gap-2 w-full md:w-auto">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="renderCatalog()"
+            placeholder="Qidirish..." 
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Catalog Grid -->
+    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Cards injected dynamically via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16">
+      <i class="fa-solid fa-robot text-5xl text-slate-400 mb-4"></i>
+      <h3 class="text-lg font-bold text-slate-700 dark:text-slate-200" data-i18n="no_results">Hech narsa topilmadi</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="no_results_sub">Boshqa kalit so'z yoki kategoriya tanlab ko'ring.</p>
+    </div>
+  </section>
+
+  <!-- Breakthrough Technologies Deep-Dive Section -->
+  <section id="technologies" class="py-16 md:py-24 bg-slate-100/80 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-xs font-tech uppercase tracking-widest text-blue-600 dark:text-cyan-400 font-bold" data-i18n="tech_kicker">
+          INNOVATSIYA VA FAN
+        </span>
+        <h2 class="font-tech text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white" data-i18n="tech_title">
+          Robototexnikani Harakatga Keltiruvchi Texnologiyalar
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="tech_subtitle">
+          Zamonaviy robotlarning "miyasi", "sezgi organlari" va "harakat tizimi" qanday ishlashini bilib oling.
+        </p>
+      </div>
+
+      <div id="tech-pillars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Humanoid Robot Comparison Table -->
+  <section id="comparison" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+      <span class="text-xs font-tech uppercase tracking-widest text-purple-600 dark:text-purple-400 font-bold" data-i18n="comp_kicker">
+        TEXNIK TAHLIL
+      </span>
+      <h2 class="font-tech text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white" data-i18n="comp_title">
+        Top Gumanoid Robotlar Taqqoslamasi
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="comp_subtitle">
+        Dunyoning eng mashhur odamsimon robotlarining bo'yi, vazni, yuk ko'tarish qobiliyati va sun'iy intellekt tizimlari.
+      </p>
+    </div>
+
+    <div class="overflow-x-auto rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cyber-card shadow-xl">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs uppercase font-tech tracking-wider text-slate-700 dark:text-cyan-300">
+            <th class="py-4 px-6" data-i18n="tbl_model">Robot Modeli</th>
+            <th class="py-4 px-6" data-i18n="tbl_maker">Ishlab Chiqaruvchi</th>
+            <th class="py-4 px-6" data-i18n="tbl_height">Bo'yi / Vazni</th>
+            <th class="py-4 px-6" data-i18n="tbl_payload">Yuk Ko'tarish</th>
+            <th class="py-4 px-6" data-i18n="tbl_ai">AI Tizimi</th>
+            <th class="py-4 px-6" data-i18n="tbl_purpose">Asosiy Vazifasi</th>
+          </tr>
+        </thead>
+        <tbody id="comparison-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+          <!-- Rows injected via JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Robotics Evolution Timeline (1954 - 2026+) -->
+  <section id="timeline" class="py-16 md:py-24 bg-slate-100/80 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-xs font-tech uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-bold" data-i18n="time_kicker">
+          TARIXIY RIVOJLANISH
+        </span>
+        <h2 class="font-tech text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white" data-i18n="time_title">
+          Robototexnika Evolyutsiyasi (1954 – 2026+)
+        </h2>
+      </div>
+
+      <div id="timeline-container" class="relative border-l-2 border-cyan-500/40 ml-4 md:ml-8 space-y-10">
+        <!-- Timeline items injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-cyber-card border-t border-slate-200 dark:border-slate-800 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-200 dark:border-slate-800">
+        
+        <!-- Brand Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <span class="font-tech font-bold text-lg tracking-wider text-slate-900 dark:text-white">ROBOT WORLD</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="footer_desc">
+            Robototexnika, sun'iy intellekt va kelajak texnologiyalari olamiga bag'ishlangan xalqaro axborot-ta'lim portali.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="space-y-3">
+          <h4 class="font-tech text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white" data-i18n="footer_links">Tezkor Havolalar</h4>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="#catalog" class="hover:text-cyan-500 transition-colors" data-i18n="nav_catalog">Robotlar Katalogi</a></li>
+            <li><a href="#technologies" class="hover:text-cyan-500 transition-colors" data-i18n="nav_tech">Ilg'or Texnologiyalar</a></li>
+            <li><a href="#comparison" class="hover:text-cyan-500 transition-colors" data-i18n="nav_compare">Taqqoslash</a></li>
+            <li><a href="#timeline" class="hover:text-cyan-500 transition-colors" data-i18n="nav_timeline">Tarix & Evolyutsiya</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Subscription -->
+        <div class="space-y-3">
+          <h4 class="font-tech text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white" data-i18n="footer_sub_title">Yangiliklarga Obuna Bo'ling</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="footer_sub_desc">Eng so'nggi robototexnika kashfiyotlarini birinchilardan bo'lib oling.</p>
+          <form onsubmit="handleSubscribe(event)" class="flex gap-2">
+            <input 
+              type="email" 
+              required 
+              id="newsletter-email"
+              placeholder="email@robotworld.uz" 
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-cyan-500"
+            />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white font-semibold text-sm transition-colors shrink-0">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <p>© 2026 ROBOT WORLD. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+        <div class="flex items-center gap-4">
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 font-semibold">O'ZB • РУС • ENG</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detailed Robot/Technology Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+    <div class="relative w-full max-w-3xl rounded-3xl bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyan-500/30 shadow-2xl overflow-hidden my-8 animate-fadeIn">
+      
+      <!-- Close Button -->
+      <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-cyan-500 text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <!-- Modal Image Header -->
+      <div class="relative h-64 sm:h-80 bg-slate-900">
+        <img id="modal-img" src="" alt="Robot Detail" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+        <div class="absolute bottom-5 left-6 right-6 text-white">
+          <span id="modal-badge" class="px-3 py-1 rounded-lg bg-cyan-500 text-white text-xs font-bold uppercase tracking-wider"></span>
+          <h3 id="modal-title" class="font-tech text-2xl sm:text-3xl font-bold mt-2"></h3>
+          <p id="modal-maker" class="text-xs sm:text-sm text-cyan-300 font-medium mt-0.5"></p>
+        </div>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="p-6 sm:p-8 space-y-6 max-h-[65vh] overflow-y-auto">
+        <div>
+          <h4 class="text-xs font-tech uppercase tracking-wider text-slate-400 mb-2" data-i18n="modal_overview">Batafsil Ma'lumot</h4>
+          <p id="modal-desc" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <!-- Technical Specs Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4" id="modal-specs">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Capabilities / Applications -->
+        <div>
+          <h4 class="text-xs font-tech uppercase tracking-wider text-slate-400 mb-3" data-i18n="modal_apps">Qo'llanilish Sohalari & Imkoniyatlar</h4>
+          <ul id="modal-apps" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <!-- Injected via JS -->
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Application Logic & Multilingual Database -->
+  <script>
+    // Current State
+    let currentLang = 'uz';
+    let currentCategory = 'all';
+    let isDark = true;
+
+    // 1. UI Translations Dictionary (UZ / RU / EN)
+    const i18n = {
+      uz: {
+        nav_subtitle: "Kelajak Texnologiyalari",
+        nav_catalog: "Robotlar Katalogi",
+        nav_tech: "Ilg'or Texnologiyalar",
+        nav_compare: "Taqqoslash",
+        nav_timeline: "Tarix & Evolyutsiya",
+        theme_day: "Kun",
+        theme_night: "Tun",
+        hero_badge: "2026 GLOBAL ROBOTOTEXNIKA VA AI ENSIKLOPEDIYASI",
+        hero_title_1: "KELAJAK DUNYOSI:",
+        hero_title_2: "ROBOTLAR VA SUN'IY INTELLEKT",
+        hero_desc: "Gumanoid robotlar, sanoat avtomatlashtirish tizimlari, kvant kompyuterlari, kosmik apparatlar va tibbiy bionika haqidagi eng to‘liq, ishonchli va zamonaviy ma'lumotlar platformasi.",
+        hero_cta_primary: "Robotlarni Ko'rish",
+        hero_cta_secondary: "Yangi Texnologiyalar",
+        stat_models: "Eng ilg'or modellar",
+        stat_sectors: "Asosiy yo'nalishlar",
+        stat_langs: "UZ / RU / EN Ma'lumot",
+        hero_status: "Tizim Faol",
+        hero_card_title: "Avtonom Neyro-Robototexnika",
+        hero_card_sub: "Inson aqli va mexanik aniqlikning mukammal uyg'unligi",
+        cat_kicker: "INTERAKTIV BAZA",
+        cat_title: "Robotlar va Texnologiyalar Katalogi",
+        cat_subtitle: "Yo'nalishni tanlang yoki qidiruv orqali har bir robotning texnik xususiyatlari, yaratilish tarixi va qo'llanilish sohalari bilan tanishing.",
+        search_placeholder: "Robot yoki texnologiya qidirish...",
+        btn_details: "Batafsil ma'lumot",
+        no_results: "Hech narsa topilmadi",
+        no_results_sub: "Boshqa kalit so'z yoki kategoriya tanlab ko'ring.",
+        tech_kicker: "INNOVATSIYA VA FAN",
+        tech_title: "Robototexnikani Harakatga Keltiruvchi Texnologiyalar",
+        tech_subtitle: "Zamonaviy robotlarning 'miyasi', 'sezgi organlari' va 'harakat tizimi' qanday ishlashini bilib oling.",
+        comp_kicker: "TEXNIK TAHLIL",
+        comp_title: "Top Gumanoid Robotlar Taqqoslamasi",
+        comp_subtitle: "Dunyoning eng mashhur odamsimon robotlarining bo'yi, vazni, yuk ko'tarish qobiliyati va sun'iy intellekt tizimlari.",
+        tbl_model: "Robot Modeli",
+        tbl_maker: "Ishlab Chiqaruvchi",
+        tbl_height: "Bo'yi / Vazni",
+        tbl_payload: "Yuk Ko'tarish",
+        tbl_ai: "AI Tizimi",
+        tbl_purpose: "Asosiy Vazifasi",
+        time_kicker: "TARIXIY RIVOJLANISH",
+        time_title: "Robototexnika Evolyutsiyasi (1954 – 2026+)",
+        footer_desc: "Robototexnika, sun'iy intellekt va kelajak texnologiyalari olamiga bag'ishlangan xalqaro axborot-ta'lim portali.",
+        footer_links: "Tezkor Havolalar",
+        footer_sub_title: "Yangiliklarga Obuna Bo'ling",
+        footer_sub_desc: "Eng so'nggi robototexnika kashfiyotlarini birinchilardan bo'lib oling.",
+        footer_rights: "Barcha huquqlar himoyalangan.",
+        modal_overview: "Batafsil Ma'lumot",
+        modal_apps: "Qo'llanilish Sohalari & Imkoniyatlar",
+        toast_sub: "Tabriklaymiz! Siz ROBOT WORLD yangiliklariga obuna bo'ldingiz."
+      },
+      ru: {
+        nav_subtitle: "Технологии Будущего",
+        nav_catalog: "Каталог Роботов",
+        nav_tech: "Передовые Технологии",
+        nav_compare: "Сравнение",
+        nav_timeline: "История и Эволюция",
+        theme_day: "День",
+        theme_night: "Ночь",
+        hero_badge: "ГЛОБАЛЬНАЯ ЭНЦИКЛОПЕДИЯ РОБОТОТЕХНИКИ И ИИ 2026",
+        hero_title_1: "МИР БУДУЩЕГО:",
+        hero_title_2: "РОБОТЫ И ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+        hero_desc: "Самая полная и современная информационная платформа о гуманоидных роботах, промышленной автоматизации, квантовых вычислениях, космических аппаратах и медицинской бионике.",
+        hero_cta_primary: "Смотреть Роботов",
+        hero_cta_secondary: "Новые Технологии",
+        stat_models: "Передовых моделей",
+        stat_sectors: "Ключевых направлений",
+        stat_langs: "Инфо на UZ / RU / EN",
+        hero_status: "Система Активна",
+        hero_card_title: "Автономная Нейро-Робототехника",
+        hero_card_sub: "Идеальная гармония человеческого интеллекта и механической точности",
+        cat_kicker: "ИНТЕРАКТИВНАЯ БАЗА",
+        cat_title: "Каталог Роботов и Технологий",
+        cat_subtitle: "Выберите категорию или воспользуйтесь поиском, чтобы изучить характеристики, историю создания и сферы применения каждого робота.",
+        search_placeholder: "Поиск робота или технологии...",
+        btn_details: "Подробнее",
+        no_results: "Ничего не найдено",
+        no_results_sub: "Попробуйте изменить поисковый запрос или выбрать другую категорию.",
+        tech_kicker: "ИННОВАЦИИ И НАУКА",
+        tech_title: "Технологии, Движущие Робототехнику",
+        tech_subtitle: "Узнайте, как устроены «мозг», «органы чувств» и «система движения» современных роботов.",
+        comp_kicker: "ТЕХНИЧЕСКИЙ АНАЛИЗ",
+        comp_title: "Сравнение Топовых Гуманоидных Роботов",
+        comp_subtitle: "Рост, вес, грузоподъёмность и системы искусственного интеллекта самых известных человекоподобных роботов мира.",
+        tbl_model: "Модель Робота",
+        tbl_maker: "Производитель",
+        tbl_height: "Рост / Вес",
+        tbl_payload: "Грузоподъёмность",
+        tbl_ai: "Система ИИ",
+        tbl_purpose: "Основная Задача",
+        time_kicker: "ИСТОРИЧЕСКОЕ РАЗВИТИЕ",
+        time_title: "Эволюция Робототехники (1954 – 2026+)",
+        footer_desc: "Международный информационно-образовательный портал, посвящённый робототехнике, искусственному интеллекту и технологиям будущего.",
+        footer_links: "Быстрые Ссылки",
+        footer_sub_title: "Подпишитесь на Новости",
+        footer_sub_desc: "Узнавайте первыми о новейших открытиях в мире робототехники.",
+        footer_rights: "Все права защищены.",
+        modal_overview: "Подробная Информация",
+        modal_apps: "Сферы Применения и Возможности",
+        toast_sub: "Поздравляем! Вы успешно подписались на новости ROBOT WORLD."
+      },
+      en: {
+        nav_subtitle: "Future Technologies",
+        nav_catalog: "Robot Catalog",
+        nav_tech: "Advanced Tech",
+        nav_compare: "Comparison",
+        nav_timeline: "History & Evolution",
+        theme_day: "Day",
+        theme_night: "Night",
+        hero_badge: "2026 GLOBAL ROBOTICS & AI ENCYCLOPEDIA",
+        hero_title_1: "WORLD OF THE FUTURE:",
+        hero_title_2: "ROBOTS & ARTIFICIAL INTELLIGENCE",
+        hero_desc: "The most comprehensive, reliable, and modern knowledge platform covering humanoid robots, industrial automation, quantum computing, space rovers, and medical bionics.",
+        hero_cta_primary: "Explore Robots",
+        hero_cta_secondary: "Emerging Tech",
+        stat_models: "Cutting-edge models",
+        stat_sectors: "Core tech domains",
+        stat_langs: "UZ / RU / EN Content",
+        hero_status: "System Online",
+        hero_card_title: "Autonomous Neuro-Robotics",
+        hero_card_sub: "The seamless synergy of human-level reasoning and mechanical precision",
+        cat_kicker: "INTERACTIVE DATABASE",
+        cat_title: "Robots & Technologies Catalog",
+        cat_subtitle: "Select a category or search to explore technical specifications, engineering history, and real-world applications of every robot.",
+        search_placeholder: "Search robots or technologies...",
+        btn_details: "View Details",
+        no_results: "No results found",
+        no_results_sub: "Try another keyword or switch category filters.",
+        tech_kicker: "INNOVATION & SCIENCE",
+        tech_title: "Core Technologies Powering Robotics",
+        tech_subtitle: "Discover how the 'brain', 'sensory organs', and 'actuation systems' of modern machines operate.",
+        comp_kicker: "TECHNICAL ANALYSIS",
+        comp_title: "Top Humanoid Robots Comparison",
+        comp_subtitle: "Height, weight, payload capacity, and AI architecture of the world's leading bipedal humanoid robots.",
+        tbl_model: "Robot Model",
+        tbl_maker: "Manufacturer",
+        tbl_height: "Height / Weight",
+        tbl_payload: "Payload",
+        tbl_ai: "AI Architecture",
+        tbl_purpose: "Primary Role",
+        time_kicker: "HISTORICAL MILESTONES",
+        time_title: "Evolution of Robotics (1954 – 2026+)",
+        footer_desc: "International educational and informational portal dedicated to robotics, artificial intelligence, and future technologies.",
+        footer_links: "Quick Links",
+        footer_sub_title: "Subscribe to Updates",
+        footer_sub_desc: "Be the first to receive breakthroughs in robotics and AI engineering.",
+        footer_rights: "All rights reserved.",
+        modal_overview: "Detailed Overview",
+        modal_apps: "Applications & Key Capabilities",
+        toast_sub: "Success! You are now subscribed to ROBOT WORLD updates."
+      }
+    };
+
+    // 2. Categories Data
+    const categories = [
+      { id: 'all', icon: 'fa-border-all', label: { uz: 'Barchasi', ru: 'Все', en: 'All' } },
+      { id: 'humanoid', icon: 'fa-person-rays', label: { uz: 'Gumanoid robotlar', ru: 'Гуманоиды', en: 'Humanoids' } },
+      { id: 'industrial', icon: 'fa-industry', label: { uz: 'Sanoat & Logistika', ru: 'Промышленные', en: 'Industrial' } },
+      { id: 'ai', icon: 'fa-brain', label: { uz: "Sun'iy Intellekt & Kvant", ru: 'ИИ и Кванты', en: 'AI & Quantum' } },
+      { id: 'space', icon: 'fa-rocket', label: { uz: 'Kosmik Robotlar', ru: 'Космос', en: 'Space Tech' } },
+      { id: 'medical', icon: 'fa-heart-pulse', label: { uz: 'Tibbiy & Bionika', ru: 'Медицина', en: 'Medical & Bionics' } }
+    ];
+
+    // 3. Comprehensive Robots & Technologies Dataset (with verified Unsplash imagery)
+    const robotsData = [
+      {
+        id: 'atlas-electric',
+        category: 'humanoid',
+        year: '2024–2026',
+        maker: 'Boston Dynamics',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2AwJN1F7-9AyN-YNvXaCMjnhP5lt7teH3-dG4-rf2rg&s=10',
+        fallbackText: 'ATLAS+HUMANOID',
+        name: {
+          uz: 'Electric Atlas (Yangi Avlod)',
+          ru: 'Electric Atlas (Новое Поколение)',
+          en: 'Electric Atlas (Next-Gen)'
+        },
+        shortDesc: {
+          uz: "To'liq elektr motorlar bilan jihozlangan, 360 daraja aylanuvchi bo'g'inlarga ega o'ta chaqqon gumanoid robot.",
+          ru: "Полностью электрический гуманоидный робот с суставами, вращающимися на 360 градусов, и сверхчеловеческой ловкостью.",
+          en: "Fully electric humanoid robot featuring 360-degree rotating joints and superhuman agility for complex manipulation."
+        },
+        fullDesc: {
+          uz: "Boston Dynamics tomonidan yaratilgan yangi avlod Electric Atlas avvalgi gidravlik tizimdan voz kechib, to'liq elektr aktuatorlarga o'tdi. U inson anatomiyasi cheklovlaridan tashqariga chiqib, boshini, belini va oyoq-qo'llarini 360 darajagacha aylantira oladi. Zamonaviy kompyuter ko'rishi (Computer Vision) va mustahkamlovchi o'rganish (Reinforcement Learning) algoritmlari yordamida og'ir avtomobil ehtiyot qismlarini mustaqil saralaydi.",
+          ru: "Новый Electric Atlas от Boston Dynamics отказался от гидравлики в пользу мощных электрических приводов. Он способен вращать голову, торс и конечности на 360 градусов, превосходя гибкость человека. Благодаря компьютерному зрению и обучению с подкреплением робот автономно перемещает тяжёлые детали на производстве.",
+          en: "Boston Dynamics' next-gen Electric Atlas transitions from hydraulics to high-torque electric actuators. Capable of rotating its head, torso, and limbs 360 degrees, it moves beyond human range-of-motion limits. Powered by advanced computer vision and reinforcement learning, it autonomously handles heavy automotive components."
+        },
+        specs: [
+          { label: { uz: "Bo'yi / Vazni", ru: "Рост / Вес", en: "Height / Weight" }, value: "1.50 m / 89 kg" },
+          { label: { uz: "Tezlik", ru: "Скорость", en: "Max Speed" }, value: "2.5 m/s (9 km/h)" },
+          { label: { uz: "Quvvat Manbai", ru: "Питание", en: "Power System" }, value: "Li-Ion High-Density" }
+        ],
+        apps: {
+          uz: ["Avtomobil zavodlarida og'ir detallarni tashish", "Murakkab logistika va omborxona operatsiyalari", "Favqulodda qutqaruv missiyalari", "Avtonom muvozanat va to'siqlardan o'tish"],
+          ru: ["Перемещение тяжёлых деталей на автозаводах", "Сложная складская логистика", "Аварийно-спасательные операции", "Автономная балансировка на неровной местности"],
+          en: ["Heavy component handling in automotive plants", "Complex warehouse logistics", "Search and rescue operations", "Autonomous dynamic balancing on rough terrain"]
+        }
+      },
+      {
+        id: 'tesla-optimus',
+        category: 'humanoid',
+        year: '2025–2026',
+        maker: 'Tesla Robotics',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSLbJOK37ezY6DzLU8xebdrhlGZXOCfi9XPeaC8M3HpQ&s=10',
+        fallbackText: 'TESLA+OPTIMUS+GEN2',
+        name: {
+          uz: 'Tesla Optimus Gen-3',
+          ru: 'Tesla Optimus Gen-3',
+          en: 'Tesla Optimus Gen-3'
+        },
+        shortDesc: {
+          uz: "Tesla FSD neyrotarmoqlari asosida ishlovchi, 22 erkinlik darajasiga ega barmoqli universal yordamchi robot.",
+          ru: "Универсальный робот-помощник на базе нейросетей Tesla FSD с кистями на 22 степени свободы.",
+          en: "General-purpose humanoid powered by Tesla FSD neural networks with 22-DoF dexterous robotic hands."
+        },
+        fullDesc: {
+          uz: "Tesla Optimus — ommaviy ishlab chiqarishga mo'ljallangan umumiy maqsadli gumanoid robot. U Tesla elektromobillarida qo'llaniladigan avtopilot neyrotarmoqlari va maxsus Dojo superkompyuterida o'qitilgan sun'iy intellektdan foydalanadi. 22 erkinlik darajasiga ega qo'llari tuxumni sindirmasdan ushlash va nozik asboblarni boshqarish imkonini beradi.",
+          ru: "Tesla Optimus — гуманоидный робот общего назначения, созданный для массового производства. Он использует нейросети автопилота Tesla, обученные на суперкомпьютере Dojo. Кисти с 22 степенями свободы позволяют аккуратно брать хрупкие предметы и работать с инструментами.",
+          en: "Tesla Optimus is a general-purpose humanoid engineered for mass production. It runs on Tesla's Full Self-Driving neural architecture trained on the Dojo supercomputer. Its 22-degree-of-freedom hands allow delicate manipulation, from handling eggs to assembling precision parts."
+        },
+        specs: [
+          { label: { uz: "Bo'yi / Vazni", ru: "Рост / Вес", en: "Height / Weight" }, value: "1.73 m / 57 kg" },
+          { label: { uz: "Yuk Ko'tarish", ru: "Грузоподъёмность", en: "Payload" }, value: "20 kg (Deadlift 68 kg)" },
+          { label: { uz: "Batareya", ru: "Батарея", en: "Battery" }, value: "2.3 kWh (52V)" }
+        ],
+        apps: {
+          uz: ["Zavod konveyerlarida batareya va detallar yig'ish", "Uy yumushlari va keksalarga g'amxo'rlik qilish", "Xavfli va zerikarli takroriy ishlarni bajarish", "Ovozli buyruqlar orqali tabiiy muloqot"],
+          ru: ["Сборка компонентов на конвейерах", "Помощь по дому и уход за пожилыми", "Выполнение опасных и монотонных задач", "Естественное голосовое взаимодействие"],
+          en: ["Factory assembly line operations", "Household assistance and elderly care", "Replacing humans in repetitive/hazardous tasks", "Natural voice-guided task execution"]
+        }
+      },
+      {
+        id: 'figure-02',
+        category: 'humanoid',
+        year: '2025',
+        maker: 'Figure AI & OpenAI',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShn_3dUTFv8L60K-NNbUXy2JIfU7A5J_hgoIdifH7IHQ&s=10',
+        fallbackText: 'FIGURE+02+AI',
+        name: {
+          uz: 'Figure 02 (VLM Neyro-Robot)',
+          ru: 'Figure 02 (Нейро-Робот)',
+          en: 'Figure 02 (VLM Humanoid)'
+        },
+        shortDesc: {
+          uz: "Inson bilan jonli suhbatlashuvchi, ko'rgan narsasini mantiqiy tahlil qiluvchi ilg'or AI gumanoid.",
+          ru: "Передовой гуманоид с мультимодальным ИИ, способный вести осмысленный диалог и анализировать окружающий мир.",
+          en: "Advanced humanoid integrated with Vision-Language Models for real-time conversation and visual reasoning."
+        },
+        fullDesc: {
+          uz: "Figure 02 bortida 6 ta RGB kamera va maxsus Vision-Language-Action (VLA) neyromodeli o'rnatilgan. U nafaqat buyruqlarni bajaradi, balki atrof-muhitni ko'rib mantiqiy xulosa chiqaradi, inson bilan tabiiy tilda muloqot qiladi va BMW zavodlarida muvaffaqiyatli sinovdan o'tgan.",
+          ru: "Figure 02 оснащён 6 RGB-камерами и мультимодальной моделью Vision-Language-Action (VLA). Он способен анализировать визуальную сцену, рассуждать и вести диалог с человеком, успешно применяясь на заводах BMW.",
+          en: "Figure 02 features 6 onboard RGB cameras and a custom Vision-Language-Action (VLA) neural model. It reasons about visual environments, converses naturally with humans, and has been deployed in real-world automotive manufacturing at BMW."
+        },
+        specs: [
+          { label: { uz: "Bo'yi / Vazni", ru: "Рост / Вес", en: "Height / Weight" }, value: "1.68 m / 70 kg" },
+          { label: { uz: "Ish Vaqti", ru: "Время работы", en: "Runtime" }, value: "5 soat / часов / hrs" },
+          { label: { uz: "AI Hisoblash", ru: "Вычисления ИИ", en: "AI Compute" }, value: "3x GPU Inference" }
+        ],
+        apps: {
+          uz: ["Metall kuzov qismlarini aniqlik bilan joylashtirish", "Inson-robot hamkorligida jonli muloqot", "Mustaqil xatolarni tuzatish algoritmi", "Chakana savdo va xizmat ko'rsatish"],
+          ru: ["Точная установка кузовных деталей", "Живое речевое взаимодействие с оператором", "Самокоррекция ошибок при работе", "Ритейл и сфера обслуживания"],
+          en: ["Precision sheet-metal placement", "Live speech-to-speech human collaboration", "Autonomous self-correction during tasks", "Commercial retail and logistics support"]
+        }
+      },
+      {
+        id: 'kuka-industrial',
+        category: 'industrial',
+        year: '2024',
+        maker: 'KUKA Robotics (Germany)',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBvFaAmtI4-ZRb-h1TmLlL14RwVaYGHSTDYzGNP07AhQ&s=10',
+        fallbackText: 'KUKA+INDUSTRIAL+ARM',
+        name: {
+          uz: 'KUKA KR CYBERTECH Nano',
+          ru: 'KUKA KR CYBERTECH Nano',
+          en: 'KUKA KR CYBERTECH Nano'
+        },
+        shortDesc: {
+          uz: "0.04 mm aniqlikda ishlaydigan 6 o'qli sanoat robot-manipulyatori: payvandlash va mikroyig'ish ustasi.",
+          ru: "6-осевой промышленный манипулятор с точностью 0.04 мм для высокоскоростной сварки и микросборки.",
+          en: "6-axis industrial robotic arm with 0.04 mm repeatability for high-speed welding and precision assembly."
+        },
+        fullDesc: {
+          uz: "Zamonaviy zavodlarning asosiy tayanchi bo'lgan KUKA sanoat manipulyatorlari uzluksiz 24/7 rejimida millimetrdan ham kichik aniqlikda ishlaydi. Lazerli payvandlash, bo'yash, mikroelektronika platalarini yig'ish va og'ir yuklarni qadoqlashda tengsiz tezlikka ega.",
+          ru: "Промышленные манипуляторы KUKA — основа современных «умных» фабрик. Они работают круглосуточно 24/7 с микронной точностью в лазерной сварке, покраске, сборке электроники и паллетировании.",
+          en: "KUKA industrial manipulators form the backbone of modern smart factories. Operating 24/7 with sub-millimeter repeatability, they excel in laser welding, painting, microelectronics assembly, and heavy palletizing."
+        },
+        specs: [
+          { label: { uz: "Aniqlik", ru: "Точность", en: "Repeatability" }, value: "± 0.04 mm" },
+          { label: { uz: "O'qlar Soni", ru: "Кол-во осей", en: "Axes" }, value: "6-Axis Servo" },
+          { label: { uz: "Ish Radiusi", ru: "Радиус действия", en: "Max Reach" }, value: "2,010 mm" }
+        ],
+        apps: {
+          uz: ["Avtomobil kuzovlarini lazerli payvandlash", "Yarimo'tkazgichlar va chiplarni qadoqlash", "3D bosib chiqarish va frezerlash", "Oziq-ovqat va farmatsevtika liniyalari"],
+          ru: ["Лазерная сварка автомобильных кузовов", "Упаковка полупроводников и микрочипов", "Промышленная 3D-печать и фрезеровка", "Фармацевтические и пищевые линии"],
+          en: ["Automotive body laser welding", "Semiconductor and chip packaging", "Industrial 3D printing and milling", "Pharmaceutical and food packaging lines"]
+        }
+      },
+      {
+        id: 'spot-quadruped',
+        category: 'industrial',
+        year: '2024',
+        maker: 'Boston Dynamics',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0MnNouCNQYlh8QxJr8Dp6miPJKpR6MWo5r-pyknTvyA&s=10',
+        fallbackText: 'SPOT+INSPECTION+ROBOT',
+        name: {
+          uz: 'Spot Enterprise (Avtonom Inspektor)',
+          ru: 'Spot Enterprise (Автономный Инспектор)',
+          en: 'Spot Enterprise (Autonomous Inspector)'
+        },
+        shortDesc: {
+          uz: "Zinalardan chiqa oladigan, termal kameralar va LiDAR bilan jihozlangan to'rt oyoqli razvedka roboti.",
+          ru: "Четвероногий робот-инспектор с тепловизорами и LiDAR, способный преодолевать лестницы и завалы.",
+          en: "Agile quadruped inspection robot equipped with thermal cameras and LiDAR for hazardous industrial sites."
+        },
+        fullDesc: {
+          uz: "Spot — neft-gaz platformalari, atom elektr stansiyalari, konlar va qurilish maydonlarida xavfsizlik nazoratini olib boruvchi to'rt oyoqli robot. U gaz sizib chiqishini aniqlaydi, uskunalarning qizib ketishini termal kamera orqali tekshiradi va mustaqil ravishda zaryadlash stansiyasiga qaytadi.",
+          ru: "Spot — четвероногий робот для мониторинга безопасности на нефтегазовых платформах, АЭС, шахтах и стройплощадках. Он обнаруживает утечки газа, контролирует перегрев оборудования тепловизором и сам возвращается на док-станцию.",
+          en: "Spot is a mobile quadruped robot deployed at oil rigs, nuclear plants, mines, and construction sites. It detects gas leaks, monitors equipment heat signatures via thermal imaging, and autonomously docks to recharge."
+        },
+        specs: [
+          { label: { uz: "Himoya Darajasi", ru: "Защита", en: "Ingress Rating" }, value: "IP54 (Chang/Suv)" },
+          { label: { uz: "Sensorlar", ru: "Сенсоры", en: "Sensors" }, value: "360° Stereo + LiDAR" },
+          { label: { uz: "Yuk Ko'tarish", ru: "Нагрузка", en: "Payload" }, value: "14 kg" }
+        ],
+        apps: {
+          uz: ["Yuqori kuchlanishli elektr podstansiyalari nazorati", "Yer osti konlari va tunnellar xaritasini tuzish", "Radiatsiya va kimyoviy xavfli hududlarni tekshirish", "Qurilish jarayonini 3D skanerlash"],
+          ru: ["Инспекция высоковольтных подстанций", "3D-картографирование шахт и тоннелей", "Разведка в зонах радиации и хим. опасности", "Цифровой мониторинг строительства"],
+          en: ["High-voltage substation inspection", "Underground mine and tunnel LiDAR mapping", "Radiation and hazardous chemical zone scouting", "Automated construction progress scanning"]
+        }
+      },
+      {
+        id: 'quantum-ai-core',
+        category: 'ai',
+        year: '2025–2026',
+        maker: 'Google Quantum AI / IBM',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSA1adeGA2ICogMUFBaJg4bEpayJixeUWSl1t5Yya4lCw&s=10',
+        fallbackText: 'QUANTUM+AI+PROCESSOR',
+        name: {
+          uz: 'Kvant Neyro-Protsessorlar (QPU)',
+          ru: 'Квантовые Нейропроцессоры (QPU)',
+          en: 'Quantum Neuro-Processors (QPU)'
+        },
+        shortDesc: {
+          uz: "Superkompyuterlar ming yilda yechadigan murakkab algoritmlarni soniyalarda hisoblovchi kvant texnologiyasi.",
+          ru: "Квантовые вычисления, решающие задачи за секунды, на которые у суперкомпьютеров ушли бы тысячелетия.",
+          en: "Quantum computing architecture solving complex optimization and AI training problems in seconds."
+        },
+        fullDesc: {
+          uz: "Kvant kompyuterlari an'anaviy 0 va 1 bitlar o'rniga superpozitsiya holatidagi kubitlardan (Qubit) foydalanadi. Bu texnologiya robotlarning real vaqtdagi qaror qabul qilish tezligini, yangi dori molekulalarini kashf etishni va shifrlash tizimlarini tubdan o'zgartirmoqda.",
+          ru: "Квантовые компьютеры используют кубиты в состоянии суперпозиции вместо классических битов. Эта технология радикально ускоряет обучение ИИ, моделирование молекул новых лекарств и криптографию.",
+          en: "Quantum computers utilize qubits in superposition rather than classical binary bits. This breakthrough accelerates real-time robotic path optimization, molecular drug discovery, and next-generation cryptography."
+        },
+        specs: [
+          { label: { uz: "Ish Harorati", ru: "Рабочая темп.", en: "Operating Temp" }, value: "0.015 Kelvin (-273°C)" },
+          { label: { uz: "Arxitektura", ru: "Архитектура", en: "Architecture" }, value: "Superconducting Qubits" },
+          { label: { uz: "Tezlanish", ru: "Ускорение", en: "Speedup" }, value: "10⁹x Classical" }
+        ],
+        apps: {
+          uz: ["Robotlar to'dasini (Swarm) real vaqtda boshqarish", "Yangi super-akkumulyator materiallarini modellashtirish", "Iqlim o'zgarishi va ob-havo prognozi", "Kvant kriptografiya va kiberxavfsizlik"],
+          ru: ["Управление роем роботов в реальном времени", "Моделирование новых батарейных материалов", "Глобальное климатическое моделирование", "Квантовая криптография и киберзащита"],
+          en: ["Real-time swarm robotics coordination", "Next-gen solid-state battery material simulation", "Global climate and weather modeling", "Quantum-safe encryption and cybersecurity"]
+        }
+      },
+      {
+        id: 'bci-neural-link',
+        category: 'ai',
+        year: '2025–2026',
+        maker: 'NeuroTech Labs',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs4lSnP_9aR1_HDFYqByDuwRt2gKZcSAOkMpbtIcjimg&s=10',
+        fallbackText: 'BRAIN+COMPUTER+INTERFACE',
+        name: {
+          uz: 'Neyro-Interfeys (Brain-Computer Interface)',
+          ru: 'Нейроинтерфейс (Мозг-Компьютер)',
+          en: 'Brain-Computer Interface (BCI)'
+        },
+        shortDesc: {
+          uz: "Inson miyasi signallarini to'g'ridan-to'g'ri kompyuter va bionik robotlarga uzatuvchi simsiz chip.",
+          ru: "Беспроводной нейрочип, передающий сигналы мозга напрямую компьютерам и бионическим протезам.",
+          en: "Wireless neural implant translating brain signals directly into commands for computers and robotic limbs."
+        },
+        fullDesc: {
+          uz: "Miya-kompyuter interfeysi (BCI) neyronlarning elektr impulslarini o'qib, ularni raqamli buyruqlarga aylantiradi. Natijada falaj bo'lgan bemorlar fikr kuchi bilan kompyuter kursorini boshqarishi, matn yozishi va bionik qo'l-oyoqlarni tabiiy ravishda harakatlantirishi mumkin.",
+          ru: "Интерфейс мозг-компьютер (BCI) считывает электрические импульсы нейронов и преобразует их в цифровые команды. Это позволяет парализованным пациентам силой мысли управлять компьютером и бионическими протезами.",
+          en: "Brain-Computer Interfaces decode electrical neural impulses into digital commands, enabling individuals with paralysis to control computers, type text, and operate robotic prosthetics purely through thought."
+        },
+        specs: [
+          { label: { uz: "Elektrodlar", ru: "Электроды", en: "Channels" }, value: "1,024+ Micro-threads" },
+          { label: { uz: "Ulanish", ru: "Связь", en: "Connectivity" }, value: "Low-Latency Wireless" },
+          { label: { uz: "Quvvatlash", ru: "Зарядка", en: "Charging" }, value: "Inductive Wireless" }
+        ],
+        apps: {
+          uz: ["Bionik protezlarni fikr kuchi bilan boshqarish", "Nutq qobiliyatini yo'qotgan bemorlarga ovoz qaytarish", "Ekzoskeletlar reabilitatsiyasi", "Inson va AI o'rtasida tezkor axborot almashinuvi"],
+          ru: ["Управление бионическими протезами силой мысли", "Восстановление речи при нейрозаболеваниях", "Реабилитация с помощью экзоскелетов", "Высокоскоростной симбиоз человека и ИИ"],
+          en: ["Thought-controlled bionic limb actuation", "Speech synthesis for non-verbal patients", "Exoskeleton physical rehabilitation", "High-bandwidth human-AI symbiosis"]
+        }
+      },
+      {
+        id: 'mars-perseverance',
+        category: 'space',
+        year: '2021–2026',
+        maker: 'NASA / JPL',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbWP-AUEXlvXij1kKv9yoCo8al4LjBAcW1kC5upGgopQ&s=10',
+        fallbackText: 'MARS+ROVER+EXPLORER',
+        name: {
+          uz: 'Mars Rover & Avtonom Kosmik Zondlar',
+          ru: 'Марсоход Perseverance и Космороботы',
+          en: 'Mars Rover & Autonomous Space Probes'
+        },
+        shortDesc: {
+          uz: "Qizil sayyorada mustaqil harakatlanuvchi, lazer spektrometrli va yadroviy batareyali sayyoraviy robot.",
+          ru: "Автономный планетоход с лазерным спектрометром и ядерным источником питания для исследования Марса.",
+          en: "Autonomous planetary rover powered by nuclear battery and laser spectrometers exploring Mars."
+        },
+        fullDesc: {
+          uz: "Yer va Mars o'rtasida radio signal 20 daqiqagacha kechikishi sababli kosmik roverlar to'liq avtonom sun'iy intellekt yordamida harakatlanadi. Ular toshlar tarkibini lazer bilan bug'latib tahlil qiladi, qadimgi hayot izlarini qidiradi va kelajakdagi astronavtlar uchun kislorod ishlab chiqarish (MOXIE) tajribalarini o'tkazadi.",
+          ru: "Из-за задержки радиосигнала с Земли до 20 минут марсоходы ориентируются полностью автономно с помощью ИИ. Они анализируют состав пород лазером, ищут следы древней жизни и тестируют выработку кислорода из атмосферы Марса.",
+          en: "Due to 20-minute radio communication delays with Earth, planetary rovers navigate autonomously via onboard AI. They analyze rock chemistry with lasers, search for biosignatures, and test oxygen generation (MOXIE) for future astronauts."
+        },
+        specs: [
+          { label: { uz: "Vazni", ru: "Масса", en: "Mass" }, value: "1,025 kg" },
+          { label: { uz: "Energiya", ru: "Энергия", en: "Power Source" }, value: "MMRTG (Plutonium-238)" },
+          { label: { uz: "Kameralar", ru: "Камеры", en: "Cameras" }, value: "23 Scientific Cameras" }
+        ],
+        apps: {
+          uz: ["Boshqa sayyoralar geologiyasi va atmosferasini o'rganish", "Tuproq namunalarini kapsulalarga muhrlash", "Orbital stansiyalarda avtonom ta'mirlash manipulyatorlari", "Oy bazalarini 3D printerda qurish robotlari"],
+          ru: ["Изучение геологии и атмосферы других планет", "Герметичный сбор образцов грунта", "Орбитальные роботы-манипуляторы на МКС", "Роботы-строители лунных баз"],
+          en: ["Planetary geology and atmosphere analysis", "Core sample caching for Earth return", "Orbital station servicing robotic arms", "Autonomous lunar habitat 3D-printing bots"]
+        }
+      },
+      {
+        id: 'davinci-surgical',
+        category: 'medical',
+        year: '2024–2026',
+        maker: 'Intuitive Surgical',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIfZZipRpGd89MEcCguu9Jxz6Zk2M5aHSnxPQw2vc2EA&s=10',
+        fallbackText: 'SURGICAL+ROBOTICS',
+        name: {
+          uz: 'Da Vinci 5 (Jarrohlik Roboti)',
+          ru: 'Da Vinci 5 (Хирургический Робот)',
+          en: 'Da Vinci 5 (Surgical Robotics)'
+        },
+        shortDesc: {
+          uz: "Inson qo'li titrashini 100% bartaraf etuvchi, mikroskopik kesmalar orqali murakkab operatsiya qiluvchi tizim.",
+          ru: "Роботизированная хирургическая система, полностью подавляющая тремор рук и проводящая микрооперации.",
+          en: "Robotic surgical system eliminating hand tremors and performing minimally invasive micro-surgeries."
+        },
+        fullDesc: {
+          uz: "Da Vinci 5 jarrohlik roboti shifokorga 10 barobar kattalashtirilgan 3D HD tasvir va to'qimalar qarshiligini sezish (Force Feedback) imkoniyatini beradi. Robotning miniatyura asboblari inson bilagidan ham ko'proq burchak ostida egilib, yurak, onkologiya va neyroxirurgiya operatsiyalarida bemorning tez sog'ayishini ta'minlaydi.",
+          ru: "Хирургический робот Da Vinci 5 обеспечивает врачу 10-кратное 3D-увеличение и тактильную обратную связь. Миниатюрные инструменты имеют большую подвижность, чем человеческое запястье, сокращая период восстановления пациентов.",
+          en: "Da Vinci 5 gives surgeons 10x magnified 3D-HD vision and tactile force-feedback sensing. Its wristed micro-instruments bend far beyond human capability, enabling ultra-precise cardiac, oncological, and urological procedures with rapid patient recovery."
+        },
+        specs: [
+          { label: { uz: "Optika", ru: "Оптика", en: "Vision" }, value: "3D-HD 10x Zoom" },
+          { label: { uz: "Manipulyatorlar", ru: "Манипуляторы", en: "Arms" }, value: "4 EndoWrist Arms" },
+          { label: { uz: "Hisoblash Quvvati", ru: "Мощность", en: "Compute" }, value: "10,000x Gen-4" }
+        ],
+        apps: {
+          uz: ["Minimal invaziv yurak va qon-tomir jarrohligi", "Mikroskopik o'smalarni sog'lom to'qimaga tegmasdan olish", "Masofaviy tele-jarrohlik (Tele-surgery)", "Jarrohlik amaliyotlarini AI yordamida tahlil qilish"],
+          ru: ["Малоинвазивная кардиохирургия", "Удаление микроопухолей без повреждения здоровых тканей", "Дистанционная телехирургия", "ИИ-анализ и планирование операций"],
+          en: ["Minimally invasive cardiac surgery", "Precision tumor resection sparing healthy tissue", "Remote tele-surgery across distances", "AI-assisted surgical telemetry & analytics"]
+        }
+      }
+    ];
+
+    // 4. Four Core Technology Pillars Data
+    const techPillars = [
+      {
+        icon: 'fa-eye',
+        color: 'from-cyan-500 to-blue-600',
+        title: {
+          uz: "Kompyuter Ko'rishi va LiDAR",
+          ru: "Компьютерное Зрение и LiDAR",
+          en: "Computer Vision & LiDAR"
+        },
+        desc: {
+          uz: "Robotlar lazer nurlari (LiDAR), chuqurlik kameralari va neyrotarmoqlar yordamida atrof-muhitning 3D xaritasini millisekundlarda yaratadi va obyektlarni taniydi.",
+          ru: "С помощью лазерных сканеров (LiDAR), камер глубины и нейросетей роботы за миллисекунды строят 3D-карту пространства и распознают объекты.",
+          en: "Using laser scanners (LiDAR), depth cameras, and neural networks, robots construct real-time 3D spatial maps and recognize objects in milliseconds."
+        }
+      },
+      {
+        icon: 'fa-microchip',
+        color: 'from-blue-500 to-indigo-600',
+        title: {
+          uz: "Embodied AI (Jismoniy Sun'iy Intellekt)",
+          ru: "Embodied AI (Воплощённый ИИ)",
+          en: "Embodied Artificial Intelligence"
+        },
+        desc: {
+          uz: "Matnli AI dan farqli o'laroq, Embodied AI fizika qonunlari, tortishish kuchi va predmetlarning og'irligini tushunib, real dunyoda harakatlanishni o'rganadi.",
+          ru: "В отличие от текстового ИИ, воплощённый ИИ понимает законы физики, гравитацию и вес предметов, обучаясь взаимодействию с реальным миром.",
+          en: "Unlike text-only AI, Embodied AI understands physics, gravity, and material friction, learning to interact safely and intelligently with the physical world."
+        }
+      },
+      {
+        icon: 'fa-gears',
+        color: 'from-purple-500 to-pink-600',
+        title: {
+          uz: "Sun'iy Mushaklar va Aktuatorlar",
+          ru: "Искусственные Мышцы и Приводы",
+          en: "Artificial Muscles & Actuators"
+        },
+        desc: {
+          uz: "Yuqori momentli cho'tkasiz motorlar va yumshoq polimer aktuatorlar robotlarga ham og'ir yuk ko'tarish, ham nozik buyumlarni ushlash kuchini beradi.",
+          ru: "Высокомоментные бесколлекторные приводы и мягкие полимерные мышцы позволяют роботам поднимать тяжести и бережно обращаться с хрупкими вещами.",
+          en: "High-torque brushless actuators and soft polymer muscles enable robots to lift heavy industrial loads while maintaining delicate tactile sensitivity."
+        }
+      },
+      {
+        icon: 'fa-network-wired',
+        color: 'from-emerald-500 to-teal-600',
+        title: {
+          uz: "Swarm Robotics (To'da Intellekti)",
+          ru: "Swarm Robotics (Роевой Интеллект)",
+          en: "Swarm Robotics & Collective AI"
+        },
+        desc: {
+          uz: "Asalarilar va chumolilar tabiatidan ilhomlangan minglab kichik dron va robotlar markaziy boshqaruvsiz o'zaro muvofiqlashib murakkab vazifalarni bajaradi.",
+          ru: "Вдохновлённые природой пчёл и муравьёв, тысячи дронов и мини-роботов координируют действия без единого центра управления.",
+          en: "Inspired by bees and ants, thousands of coordinated micro-robots and drones collaborate autonomously without a central controller."
+        }
+      }
+    ];
+
+    // 5. Humanoid Comparison Data
+    const comparisonData = [
+      {
+        model: "Electric Atlas",
+        maker: "Boston Dynamics",
+        heightWeight: "1.50 m / 89 kg",
+        payload: "30+ kg",
+        ai: "Reinforcement Learning + Vision",
+        purpose: { uz: "Og'ir sanoat & qutqaruv", ru: "Тяжёлая промышленность", en: "Heavy industry & rescue" }
+      },
+      {
+        model: "Optimus Gen-3",
+        maker: "Tesla",
+        heightWeight: "1.73 m / 57 kg",
+        payload: "20 kg",
+        ai: "Tesla FSD End-to-End Neural Net",
+        purpose: { uz: "Zavod & uy yordamchisi", ru: "Заводы и помощь по дому", en: "Factories & home assistant" }
+      },
+      {
+        model: "Figure 02",
+        maker: "Figure AI",
+        heightWeight: "1.68 m / 70 kg",
+        payload: "20 kg",
+        ai: "Vision-Language-Action (VLA)",
+        purpose: { uz: "Avto-yig'ish & muloqot", ru: "Автосборка и диалог", en: "Auto manufacturing & speech" }
+      },
+      {
+        model: "Digit v4",
+        maker: "Agility Robotics",
+        heightWeight: "1.75 m / 65 kg",
+        payload: "16 kg",
+        ai: "Whole-Body Control AI",
+        purpose: { uz: "Omborxona va logistika", ru: "Складская логистика", en: "Warehouse & tote logistics" }
+      }
+    ];
+
+    // 6. Robotics Timeline Data
+    const timelineData = [
+      {
+        year: "1954–1961",
+        title: { uz: "Unimate — Birinchi Sanoat Roboti", ru: "Unimate — Первый Промышленный Робот", en: "Unimate — First Industrial Robot" },
+        desc: {
+          uz: "Jorj Devol va Jozef Engelberger tomonidan yaratilgan Unimate General Motors zavodida issiq metall detallarni quyish konveyerida ish boshladi.",
+          ru: "Созданный Джорджем Деволом и Джозефом Энгельбергером робот Unimate начал работу на конвейере General Motors.",
+          en: "Invented by George Devol and Joseph Engelberger, Unimate joined the General Motors assembly line for die-casting tasks."
+        }
+      },
+      {
+        year: "1997",
+        title: { uz: "Sojourner — Marsga Qo'ngan Ilk Rover", ru: "Sojourner — Первый Марсоход", en: "Sojourner — First Mars Rover" },
+        desc: {
+          uz: "NASAning Pathfinder missiyasi tarkibida Sojourner roboti Mars yuzasida harakatlanib, sayyora tuprog'ini tahlil qildi.",
+          ru: "В рамках миссии NASA Pathfinder марсоход Sojourner успешно исследовал поверхность Красной планеты.",
+          en: "Part of NASA's Pathfinder mission, Sojourner became the first wheeled robot to rove and analyze another planet."
+        }
+      },
+      {
+        year: "2000",
+        title: { uz: "ASIMO va Da Vinci Jarrohlik Tizimi", ru: "ASIMO и Хирургическая Система Da Vinci", en: "ASIMO & Da Vinci Surgical System" },
+        desc: {
+          uz: "Honda ikki oyoqda yuruvchi ASIMO gumanoidini taqdim etdi, FDA esa birinchi robot-jarroh Da Vinci tizimini tasdiqladi.",
+          ru: "Honda представила двуногого робота ASIMO, а FDA одобрило первую роботизированную хирургическую систему Da Vinci.",
+          en: "Honda unveiled bipedal humanoid ASIMO, while the FDA cleared the Da Vinci system for minimally invasive robotic surgery."
+        }
+      },
+      {
+        year: "2024–2026+",
+        title: { uz: "Generativ AI va Gumanoidlar Davri", ru: "Эра Генеративного ИИ и Гуманоидов", en: "Era of Generative AI & Mass Humanoids" },
+        desc: {
+          uz: "Katta til modellari (LLM) va ko'rish neyrotarmoqlari robotlarga o'z-o'zini o'qitish, inson bilan gaplashish va zavodlarda mustaqil ishlash imkonini berdi.",
+          ru: "Большие языковые модели и нейросети зрения позволили роботам самообучаться, общаться с людьми и работать на фабриках.",
+          en: "Multimodal AI and neural foundation models enabled humanoid robots to self-learn, converse naturally, and deploy commercially."
+        }
+      }
+    ];
+
+    // Render Category Filter Pills
+    function renderCategories() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = categories.map(cat => {
+        const active = currentCategory === cat.id;
+        return `
+          <button 
+            onclick="selectCategory('${cat.id}')" 
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
+              active 
+                ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/25' 
+                : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+            }">
+            <i class="fa-solid ${cat.icon}"></i>
+            <span>${cat.label[currentLang]}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      currentCategory = catId;
+      renderCategories();
+      renderCatalog();
+    }
+
+    // Render Main Robot & Tech Cards
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const emptyState = document.getElementById('empty-state');
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+
+      const filtered = robotsData.filter(item => {
+        const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+        const nameMatch = item.name[currentLang].toLowerCase().includes(query);
+        const descMatch = item.shortDesc[currentLang].toLowerCase().includes(query);
+        const makerMatch = item.maker.toLowerCase().includes(query);
+        return matchesCat && (nameMatch || descMatch || makerMatch);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const catObj = categories.find(c => c.id === item.category);
+        return `
+          <article class="group rounded-3xl overflow-hidden bg-white dark:bg-cyber-card border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 transition-all duration-300 card-glow flex flex-col">
+            <!-- Image Wrapper -->
+            <div class="relative h-56 overflow-hidden bg-slate-900">
+              <img 
+                src="${item.image}" 
+                alt="${item.name[currentLang]}" 
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/0c1326/06b6d4?text=${item.fallbackText}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              
+              <!-- Category & Year Badges -->
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-xl bg-slate-950/75 backdrop-blur-md border border-cyan-500/30 text-cyan-300 text-xs font-semibold flex items-center gap-1.5">
+                  <i class="fa-solid ${catObj ? catObj.icon : 'fa-robot'}"></i>
+                  ${catObj ? catObj.label[currentLang] : ''}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-blue-600/90 text-white text-xs font-tech font-bold">
+                  ${item.year}
+                </span>
+              </div>
+
+              <div class="absolute bottom-3 left-4 text-xs font-medium text-slate-300">
+                <i class="fa-solid fa-building text-cyan-400 mr-1"></i> ${item.maker}
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div>
+                <h3 class="font-tech text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">
+                  ${item.name[currentLang]}
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                  ${item.shortDesc[currentLang]}
+                </p>
+              </div>
+
+              <!-- Quick Specs Preview -->
+              <div class="space-y-4">
+                <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+                  <div class="bg-slate-50 dark:bg-slate-900/80 p-2.5 rounded-xl">
+                    <span class="block text-slate-400 text-[11px]">${item.specs[0].label[currentLang]}</span>
+                    <span class="font-semibold text-slate-800 dark:text-slate-200">${item.specs[0].value}</span>
+                  </div>
+                  <div class="bg-slate-50 dark:bg-slate-900/80 p-2.5 rounded-xl">
+                    <span class="block text-slate-400 text-[11px]">${item.specs[1].label[currentLang]}</span>
+                    <span class="font-semibold text-slate-800 dark:text-slate-200">${item.specs[1].value}</span>
+                  </div>
+                </div>
+
+                <button 
+                  onclick="openModal('${item.id}')" 
+                  class="w-full py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800/90 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 text-slate-800 dark:text-white hover:text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                  <span>${i18n[currentLang].btn_details}</span>
+                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render Technology Pillars
+    function renderTechPillars() {
+      const grid = document.getElementById('tech-pillars-grid');
+      grid.innerHTML = techPillars.map(pillar => `
+        <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-cyber-card border border-slate-200 dark:border-slate-800 shadow-md hover:border-cyan-500/40 transition-all flex flex-col sm:flex-row gap-5 items-start">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${pillar.color} text-white flex items-center justify-center text-2xl shrink-0 shadow-lg">
+            <i class="fa-solid ${pillar.icon}"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-tech text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              ${pillar.title[currentLang]}
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              ${pillar.desc[currentLang]}
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Comparison Table
+    function renderComparison() {
+      const tbody = document.getElementById('comparison-tbody');
+      tbody.innerHTML = comparisonData.map(row => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+          <td class="py-4 px-6 font-tech font-bold text-cyan-600 dark:text-cyan-400">${row.model}</td>
+          <td class="py-4 px-6 font-medium text-slate-700 dark:text-slate-300">${row.maker}</td>
+          <td class="py-4 px-6 text-slate-600 dark:text-slate-400">${row.heightWeight}</td>
+          <td class="py-4 px-6 font-semibold text-slate-800 dark:text-slate-200">${row.payload}</td>
+          <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-300 text-xs font-semibold">${row.ai}</span></td>
+          <td class="py-4 px-6 text-slate-600 dark:text-slate-300">${row.purpose[currentLang]}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Render Robotics Timeline
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = timelineData.map(item => `
+        <div class="relative pl-6 sm:pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-white dark:ring-cyber-dark"></span>
+          <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-cyber-card border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-tech text-xs font-bold mb-2">
+              ${item.year}
+            </span>
+            <h3 class="font-tech text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              ${item.title[currentLang]}
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+              ${item.desc[currentLang]}
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Modal Controls
+    function openModal(id) {
+      const item = robotsData.find(r => r.id === id);
+      if (!item) return;
+
+      const catObj = categories.find(c => c.id === item.category);
+      const modalImg = document.getElementById('modal-img');
+      modalImg.src = item.image;
+      modalImg.onerror = function() {
+        this.onerror = null;
+        this.src = `https://placehold.co/900x500/0c1326/06b6d4?text=${item.fallbackText}`;
+      };
+
+      document.getElementById('modal-badge').textContent = `${catObj ? catObj.label[currentLang] : ''} • ${item.year}`;
+      document.getElementById('modal-title').textContent = item.name[currentLang];
+      document.getElementById('modal-maker').textContent = item.maker;
+      document.getElementById('modal-desc').textContent = item.fullDesc[currentLang];
+
+      document.getElementById('modal-specs').innerHTML = item.specs.map(s => `
+        <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs text-slate-500 dark:text-slate-400">${s.label[currentLang]}</div>
+          <div class="font-tech text-sm sm:text-base font-bold text-cyan-600 dark:text-cyan-400 mt-1">${s.value}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-apps').innerHTML = item.apps[currentLang].map(app => `
+        <li class="flex items-start gap-2.5 bg-slate-50 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200/70 dark:border-slate-800">
+          <i class="fa-solid fa-check-circle text-cyan-500 mt-0.5"></i>
+          <span>${app}</span>
+        </li>
+      `).join('');
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('detail-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'detail-modal') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Language Switcher Function (UZ / RU / EN)
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update active button styling
+      ['uz', 'ru', 'en'].forEach(code => {
+        const btn = document.getElementById(`btn-lang-${code}`);
+        if (code === lang) {
+          btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-cyan-500 text-white shadow-sm';
+        } else {
+          btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-cyan-500';
+        }
+      });
+
+      // Translate static DOM text elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      // Update search placeholder & theme label
+      document.getElementById('search-input').placeholder = i18n[lang].search_placeholder;
+      updateThemeLabel();
+
+      // Re-render dynamic sections
+      renderCategories();
+      renderCatalog();
+      renderTechPillars();
+      renderComparison();
+      renderTimeline();
+    }
+
+    // Day / Night Mode Toggle Function
+    function toggleTheme() {
+      isDark = !isDark;
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+
+      if (isDark) {
+        html.classList.add('dark');
+        icon.className = 'fa-solid fa-sun text-base text-amber-400';
+      } else {
+        html.classList.remove('dark');
+        icon.className = 'fa-solid fa-moon text-base text-slate-700';
+      }
+      updateThemeLabel();
+    }
+
+    function updateThemeLabel() {
+      const label = document.getElementById('theme-label');
+      label.textContent = isDark ? i18n[currentLang].theme_day : i18n[currentLang].theme_night;
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Newsletter Submission with Custom Toast
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      if (input.value.trim()) {
+        showToast(i18n[currentLang].toast_sub);
+        input.value = '';
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3500);
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('uz');
+    });
+  </script>
+</body>
+</html>
